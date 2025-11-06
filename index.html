@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرئيسية - نظام إدارة الأعطال</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>نظام إدارة الأعطال</h1>
+    <div id="navbar"></div>
+  </header>
+
+  <script>
+    fetch('navbar.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('navbar').innerHTML = data;
+
+        const currentPage = window.location.pathname.split("/").pop();
+        document.querySelectorAll('#navbar nav a').forEach(link => {
+          if (link.getAttribute('href') === currentPage)
+            link.classList.add('active');
+
+          link.addEventListener('click', () => {
+            document.querySelectorAll('#navbar nav a').forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+          });
+        });
+      });
+  </script>
+
+  <main>
+    <div class="filters">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="ابحث بالاسم أو رقم الهاتف أو الموقع..."
+      >
+
+      <select id="statusFilter">
+        <option value="all">كل الحالات</option>
+        <option value="قيد الإنتظار">قيد الإنتظار</option>
+        <option value="قيد الإصلاح">قيد الإصلاح</option>
+        <option value="تم الإصلاح">تم الإصلاح</option>
+      </select>
+
+      <button id="clearFilters">إعادة تعيين</button>
+    </div>
+
+    <table id="reportsTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>اسم الموظف</th>
+          <th>اسم الزبون</th>
+          <th>تاريخ رفع العطل</th>
+          <th>المشكلة</th>
+          <th>رقم الهاتف</th>
+          <th>المنطقة</th>
+          <th>الموقع</th>
+          <th>الاتجاه</th>
+          <th>تفاصيل المشكلة</th>
+          <th>ملاحظة</th>
+          <th>التقرير النهائي</th>
+          <th>المبلغ المستلم</th>
+          <th>الحالة</th>
+          <th>خيارات</th>
+        </tr>
+      </thead>
+
+      <tbody id="reportsTableBody"></tbody>
+    </table>
+  </main>
+
+  <!-- نافذة التعديل -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>تعديل بيانات العطل</h3>
+
+      <label>اسم الموظف:</label>
+      <input type="text" id="editEmployee">
+
+      <label>اسم الزبون:</label>
+      <input type="text" id="editName">
+
+      <label>تاريخ رفع العطل:</label>
+      <input type="date" id="editDate">
+
+      <label>المشكلة:</label>
+      <select id="editIssueType" required>
+        <option value="طلب جديد">طلب جديد</option>
+        <option value="بطئ">بطئ</option>
+        <option value="تقطيع">تقطيع</option>
+        <option value="فصل نت">فصل نت</option>
+      </select>
+
+      <label>رقم الهاتف:</label>
+      <input type="text" id="editPhone">
+
+      <label>المنطقة:</label>
+      <input type="text" id="editArea">
+
+      <label>الموقع:</label>
+      <input type="text" id="editLocation">
+
+      <label>الاتجاه:</label>
+      <select id="editDirection">
+        <option value="شرق">شرق</option>
+        <option value="غرب">غرب</option>
+        <option value="شمال">شمال</option>
+        <option value="جنوب">جنوب</option>
+      </select>
+
+      <label>تفاصيل المشكلة:</label>
+      <textarea id="editDescription"></textarea>
+
+      <label>ملاحظة:</label>
+      <textarea id="editNote"></textarea>
+
+      <label>التقرير النهائي:</label>
+      <textarea id="editFinalReport"></textarea>
+
+      <label>المبلغ المستلم:</label>
+      <input type="number" id="editAmount">
+
+      <label>إرسال العطل:</label>
+      <select id="editSendReport">
+        <option value="نعم">نعم</option>
+        <option value="لا">لا</option>
+      </select>
+
+      <label>الحالة:</label>
+      <select id="newStatus">
+        <option value="قيد الإنتظار">قيد الإنتظار</option>
+        <option value="قيد الإصلاح">قيد الإصلاح</option>
+        <option value="تم الإصلاح">تم الإصلاح</option>
+      </select>
+
+      <div class="modal-actions">
+        <button id="saveStatus">حفظ التغييرات</button>
+        <button id="cancelModal" class="ghost">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- استدعاء الكود المركزي للجدول -->
+  <script type="module" src="index.js"></script>
+</body>
+
+</html>

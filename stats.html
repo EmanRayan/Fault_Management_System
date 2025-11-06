@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إحصائيات الأعطال</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <header>
+    <h1>إحصائيات الأعطال</h1>
+    <div id="navbar"></div>
+  </header>
+
+  <script>
+    fetch('navbar.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('navbar').innerHTML = data;
+
+        const currentPage = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll('#navbar nav a');
+
+        navLinks.forEach(link => {
+          if(link.getAttribute('href') === currentPage){
+            link.classList.add('active');
+          }
+
+          link.addEventListener('click', function() {
+            navLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+          });
+        });
+      });
+  </script>
+
+  <main>
+    <div id="statsBox">
+      <p>إجمالي الاعطال: <span id="total">0</span></p>
+      <p>قيد الإنتظار: <span id="open">0</span></p>
+      <p>قيد الإصلاح: <span id="inprogress">0</span></p>
+      <p>تم الإصلاح: <span id="done">0</span></p>
+    </div>
+  </main>
+<script type="module">
+  import { updateStats } from './stats.js';
+  updateStats();
+</script>
+
+
+</body>
+</html>

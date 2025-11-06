@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إضافة عطل - نظام إدارة الأعطال</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>نظام إدارة الأعطال</h1>
+  <div id="navbar"></div>
+</header>
+
+<script>
+fetch('navbar.html')
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById('navbar').innerHTML = data;
+    const currentPage = window.location.pathname.split("/").pop();
+    document.querySelectorAll('#navbar nav a').forEach(link => {
+      if(link.getAttribute('href') === currentPage) link.classList.add('active');
+      link.addEventListener('click', () => {
+        document.querySelectorAll('#navbar nav a').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  });
+</script>
+
+<main>
+  <button id="openModalBtn"> إضافة عطل جديد</button>
+
+  <!-- جدول الأعطال -->
+  <table id="reportsTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>اسم الموظف</th>
+        <th>اسم الزبون</th>
+        <th>تاريخ رفع العطل</th>
+        <th>المشكلة</th>
+        <th>رقم الهاتف</th>
+        <th>المنطقة</th>
+        <th>الموقع</th>
+        <th>الاتجاه</th>
+        <th>تفاصيل المشكلة</th>
+        <th>ملاحظة</th>
+        <th>التقرير النهائي</th>
+        <th>المبلغ المستلم</th>
+        <th>إرسال العطل</th>
+        <th>الحالة</th>
+        <th>خيارات</th>
+      </tr>
+    </thead>
+    <tbody id="reportsBody"></tbody>
+  </table>
+</main>
+
+<!-- نافذة منبثقة للنموذج -->
+<div id="addReportModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>إضافة عطل جديد</h3>
+    <form id="reportForm">
+      <label>اسم الموظف:</label>
+      <input type="text" id="employee" required>
+      <label>اسم الزبون:</label>
+      <input type="text" id="name" required>
+      <label>تاريخ رفع العطل:</label>
+      <input type="date" id="reportDate" required>
+      <label>المشكلة:</label>
+      <select id="issueType" required>
+        <option value="طلب جديد">طلب جديد</option>
+        <option value="بطئ">بطئ</option>
+        <option value="تقطيع">تقطيع</option>
+        <option value="فصل نت">فصل نت</option>
+      </select>
+      <label>رقم الهاتف:</label>
+      <input type="text" id="phone" required>
+      <label>المنطقة:</label>
+      <input type="text" id="area" required>
+      <label>الموقع:</label>
+      <input type="text" id="location" required>
+      <label>الاتجاه:</label>
+      <select id="direction" required>
+        <option value="شرق">شرق</option>
+        <option value="غرب">غرب</option>
+        <option value="شمال">شمال</option>
+        <option value="جنوب">جنوب</option>
+      </select>
+      <label>تفاصيل المشكلة:</label>
+      <textarea id="description" required></textarea>
+      <label>ملاحظة:</label>
+      <textarea id="note"></textarea>
+      <label>التقرير النهائي:</label>
+      <textarea id="finalReport"></textarea>
+      <label>المبلغ المستلم:</label>
+      <input type="number" id="amount">
+      <label>الحالة:</label>
+      <select id="status" required>
+        <option value="قيد الإنتظار">قيد الإنتظار</option>
+        <option value="قيد الإصلاح">قيد الإصلاح</option>
+        <option value="تم الإصلاح">تم الإصلاح</option>
+      </select>
+      <label>إرسال العطل:</label>
+      <select id="sendReport">
+        <option value="نعم">نعم</option>
+        <option value="لا">لا</option>
+      </select>
+
+      <div class="modal-actions">
+        <button type="submit">إضافة</button>
+        <button type="button" id="closeModalBtn" class="ghost">إغلاق</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="addReport.js"></script>
+
+<script>
+  // فتح و إغلاق المودال
+  const modal = document.getElementById("addReportModal");
+  const openBtn = document.getElementById("openModalBtn");
+  const closeBtn = document.getElementById("closeModalBtn");
+
+  openBtn.addEventListener("click", () => modal.classList.remove("hidden"));
+  closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+  window.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.add("hidden");
+  });
+</script>
+
+</body>
+</html>
